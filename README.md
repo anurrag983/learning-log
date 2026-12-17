@@ -61,3 +61,12 @@ qrencode -o loglab.png "https://github.com/anurrag983/log-lab"
 
 ### 6. Next Thing to Try
 Combine `ffmpeg` with the `reverse` filter to make a looping forward-and-backward GIF, or adjust QR code module size with `qrencode -s` so it scans easily from across a room.
+
+---
+
+## 2026-12-17 — `pyfiglet` (`1.0.4`) *(plus `qrcode` & `Pillow`)*
+
+- **What it's for:** `pyfiglet` turns plain text into large ASCII-art banners in the terminal.
+- **Command that worked:** `python3 -m pip install pyfiglet` followed by `python3 -c 'import pyfiglet; print(pyfiglet.figlet_format("ANURAG", font="slant"))'`
+- **What broke:** Passing an unknown font name (`font="no_such_font"`) raised `pyfiglet.FontNotFound: no_such_font` (fixed by choosing a real font like `"slant"` or omitting `font`).
+- **What I'd try next:** Render a `pyfiglet` banner onto a PNG image using `Pillow`'s `ImageDraw` (and also keep using `qrcode` + `Pillow` for captioned QR cards).
